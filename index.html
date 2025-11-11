@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mini Canvas — Herramientas de dibujo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h1>Herramientas</h1>
+      <div class="tools">
+        <button class="tool" data-tool="brush" title="Pincel">✏️ Pincel</button>
+        <button class="tool" data-tool="line" title="Línea">📏 Línea</button>
+        <button class="tool" data-tool="rect" title="Rectángulo">⬛ Rectángulo</button>
+        <button class="tool" data-tool="circle" title="Círculo">⚪ Círculo</button>
+        <button class="tool" data-tool="star" title="Estrella">⭐ Estrella</button>
+        <button class="tool" data-tool="erase" title="Borrar">🧽 Borrar</button>
+        <button class="tool" data-tool="image" title="Subir imagen">🖼️ Subir imagen</button>
+      </div>
+
+      <hr />
+
+      <h2>Configuración</h2>
+      <label>Grosor: <input id="size" type="range" min="1" max="60" value="4" /></label>
+      <label>Color trazo: <input id="strokeColor" type="color" value="#111111" /></label>
+      <label>Color relleno: <input id="fillColor" type="color" value="#ffcc00" /></label>
+      <label><input id="fillToggle" type="checkbox" /> Usar relleno</label>
+
+      <div class="actions">
+        <button id="undo">↶ Deshacer</button>
+        <button id="clear">🗑️ Limpiar</button>
+        <button id="download">⬇️ Descargar PNG</button>
+      </div>
+
+      <input id="imageLoader" type="file" accept="image/*" style="display:none" />
+      <small class="hint">Selecciona una herramienta para activarla.</small>
+    </aside>
+
+    <main class="main">
+      <div class="canvas-wrap">
+        <canvas id="drawingCanvas"></canvas>
+      </div>
+      <footer class="footer">
+        <div id="status">Herramienta: <span id="currentTool">Pincel</span></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="figura.js"></script>
+  <script src="canvas.js"></script>
+</body>
+</html>
